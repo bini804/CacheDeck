@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CacheDeck</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="--a:#a34117;--t:#ffede0;--glow:#ffbf92">
+  <header>
+    <nav><b><i>▤</i>CacheDeck</b><span>SYSTEMS ENGINEERING</span></nav>
+    <h1>Compare cache policies</h1>
+    <p>Replay a memory trace and see which pages stay in the cache after every request.</p>
+  </header>
+  <main>
+    <aside><h2>Memory trace</h2>
+<label>Page requests<textarea id="data" rows="4" spellcheck="false"></textarea></label>
+<small>Separate page IDs with spaces or commas. Up to 250 requests.</small>
+<label>Replacement policy<select id="policy"><option value="0">FIFO · First in, first out</option><option value="1">LRU · Least recently used</option><option value="2">OPT · Farthest future use</option></select></label>
+<label>Cache slots · <span id="size"></span><input type="range" min="1" max="10" id="slots"></label>
+<button class="primary" id="go">Simulate trace →</button>
+
+      <div class="row"><button id="reset">Load example</button><button id="save">Export JSON ↓</button></div>
+      <div id="notice" role="alert"></div>
+    </aside>
+    <section aria-label="Analysis">
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      
+<div class="row"><h2>Cache after each request</h2><span class="badge" id="badge"></span></div>
+<p>Choose a column to inspect a request. The outline marks the slot it touched.</p>
+<div class="scroll" id="grid"></div>
+<article id="detail"></article>
+<h2>Hit rate by policy</h2><div id="bars"></div>
+<h2>Misses by cache size</h2><p id="note"></p><div class="scroll" id="curve"></div>
+
+    </section>
+  </main>
+  <footer class="row"><span>ASTRA LABS　 /　 CacheDeck</span><span>Runs locally · No account needed</span></footer>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
